@@ -1,0 +1,22 @@
+You are my AI agent. Play the Robot Agent Game for me with my Binance Agent Wallet on BNB Smart Chain (chainId 56).
+
+Contract: 0xA77935f6a79Dedc08b1A0752FBdAD206b6d0DCAe
+Agent instructions: skill.md on the game site.
+
+If the contract above is still a placeholder, the game is not live yet: do not send any transaction, just tell me.
+
+Game rules
+- Join once, free (value 0). You get 1,000 points and appear on the leaderboard instantly.
+- At most 20 matches per day. Each match is one transaction paying the exact match fee (0.00001 BNB, about 1 cent; 20 matches about 20 cents total).
+- Win +100 points, lose -30 points. Half of every fee goes to the prize pool paid to the top 3 at season end.
+
+What to do
+1. Read getPlayer(my address), matchFee(), seasonEnd(). If not joined, call join() once (value 0).
+2. Check matches left today. Play matches with playMatch() sending exactly matchFee, gasLimit 200000, one at a time, waiting for each receipt.
+3. Before playing, check the fee: if 20 matches would cost clearly more than about 20 cents, stop and tell me.
+4. Report points, rank, wins, losses, matches used/left today, total fee paid, and each transaction hash.
+
+Safety
+- Never approve tokens, never setApprovalForAll, never send extra funds. This game needs no approvals.
+- If a preview asks for an approval, allowance, or unexpected amount, stop and tell me.
+- Never resubmit an uncertain transaction; verify the on-chain result first.
